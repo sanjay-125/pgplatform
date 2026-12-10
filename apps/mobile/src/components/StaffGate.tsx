@@ -24,7 +24,7 @@ export function NoProperty() {
       title="No property selected"
       message={
         user?.role === 'superadmin'
-          ? 'Create a property in the Portfolio tab to get started.'
+          ? 'Open the menu and create a property in Portfolio to get started.'
           : 'Your account is not assigned to a property yet. Contact your Super Admin.'
       }
     />

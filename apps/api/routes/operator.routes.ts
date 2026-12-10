@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response, Router } from 'express';
 import jwt from 'jsonwebtoken';
-import { z } from 'zod';
+import { deletionRequestSchema as requestSchema, deletionReviewSchema as reviewSchema, operatorSignInSchema as signInSchema } from '../http/schemas.ts';
 import { config } from '../config.ts';
 import { db, logAudit } from '../db.ts';
 import { authenticateToken, comparePassword, hashPassword, requireRole, type AuthRequest } from '../auth.ts';
@@ -22,13 +22,6 @@ const tokenKey = operatorTokenKey(config.JWT_SECRET);
 const signInThrottle = new AttemptThrottle({ maxAttempts: config.AUTH_MAX_FAILED_ATTEMPTS, windowMs: config.AUTH_LOCKOUT_MINUTES * 60_000 });
 // Verified once so unknown emails cost the same as wrong passwords.
 const DUMMY_HASH = hashPassword('unused-operator-password');
-
-const signInSchema = z.strictObject({ email: z.string().trim().email().max(254), password: z.string().min(1).max(128) });
-const requestSchema = z.strictObject({ reason: z.string().trim().max(1000).optional().default('') });
-const reviewSchema = z.strictObject({
-  decision: z.enum(['approve', 'reject']),
-  note: z.string().trim().max(1000).optional().default(''),
-});
 
 interface OperatorRequest extends Request {
   operator?: { id: number; name: string; email: string };

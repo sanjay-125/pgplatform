@@ -1,27 +1,15 @@
 import { randomInt } from 'node:crypto';
 import type { Response, Router } from 'express';
-import { z } from 'zod';
 import { config } from '../config.ts';
 import { db, logAudit } from '../db.ts';
 import { adapters } from '../adapters/shared.ts';
 import { authenticateToken, hashPassword, type AuthRequest } from '../auth.ts';
-import { newPasswordSchema } from '../http/schemas.ts';
+import { pushTokenSchema, removePushTokenSchema, forgotPasswordSchema, resetPasswordSchema } from '../http/schemas.ts';
 import { log } from '../http/logger.ts';
 import { AttemptThrottle } from '../rateLimit.ts';
 import { consumeResetCode, createResetCode } from '../accountRecovery.ts';
 import { removePushToken, savePushToken } from '../pushTokens.ts';
 import { revokeAllForUser } from '../refreshTokens.ts';
-
-const pushTokenSchema = z.strictObject({
-  token: z.string().trim().min(10).max(200),
-  platform: z.enum(['android', 'ios']),
-});
-const forgotSchema = z.strictObject({ email: z.string().trim().toLowerCase().email().max(254) });
-const resetSchema = z.strictObject({
-  email: z.string().trim().toLowerCase().email().max(254),
-  code: z.string().regex(/^\d{8}$/),
-  newPassword: newPasswordSchema,
-});
 
 const forgotThrottle = new AttemptThrottle({ maxAttempts: 5, windowMs: 60 * 60_000 });
 const resetThrottle = new AttemptThrottle({ maxAttempts: 10, windowMs: 60 * 60_000 });
@@ -38,7 +26,7 @@ export function registerAccountRoutes(api: Router): void {
   });
 
   api.delete('/auth/push-token', authenticateToken, (req: AuthRequest, res: Response) => {
-    const parsed = z.strictObject({ token: z.string().trim().min(10).max(200) }).safeParse(req.body);
+    const parsed = removePushTokenSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: 'A device token is required' });
       return;
@@ -55,7 +43,7 @@ export function registerAccountRoutes(api: Router): void {
       return;
     }
     forgotThrottle.recordFailure(key);
-    const parsed = forgotSchema.safeParse(req.body);
+    const parsed = forgotPasswordSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: 'Enter a valid email address' });
       return;
@@ -87,7 +75,7 @@ export function registerAccountRoutes(api: Router): void {
       res.set('Retry-After', String(state.retryAfterSeconds)).status(429).json({ error: 'Too many attempts. Please try again later.' });
       return;
     }
-    const parsed = resetSchema.safeParse(req.body);
+    const parsed = resetPasswordSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: 'Enter your email, the 8-digit code and a new password of 8+ characters with a letter and a number' });
       return;

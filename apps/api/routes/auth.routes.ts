@@ -1,6 +1,5 @@
 import type { Request, Response, Router } from 'express';
 import { db, logAudit } from '../db.ts';
-import { z } from 'zod';
 import {
   ACCESS_TOKEN_TTL_SECONDS,
   authenticateToken,
@@ -32,7 +31,7 @@ import { config } from '../config.ts';
 import { AdminWriteError, submitAdminSignupRequest } from '../admins.ts';
 import { getUserCredentials, revokeAllSessions, setUserPassword, updateUserProfile } from '../users.ts';
 import { AttemptThrottle } from '../rateLimit.ts';
-import { adminSignupSchema, changePasswordSchema, profileUpdateSchema } from '../http/schemas.ts';
+import { adminSignupSchema, changePasswordSchema, profileUpdateSchema, refreshBodySchema } from '../http/schemas.ts';
 
 const signInThrottle = new AttemptThrottle({
   maxAttempts: config.AUTH_MAX_FAILED_ATTEMPTS,
@@ -48,7 +47,6 @@ const refreshThrottle = new AttemptThrottle({
   maxAttempts: config.AUTH_MAX_FAILED_ATTEMPTS,
   windowMs: config.AUTH_LOCKOUT_MINUTES * 60_000,
 });
-const refreshBodySchema = z.object({ refreshToken: z.string().min(1).max(512) });
 const STAY_ENDED_MESSAGE = 'Your stay has ended. Please contact your property admin.';
 
 const handleSignIn = (req: Request, res: Response) => {

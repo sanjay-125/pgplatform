@@ -1,12 +1,17 @@
 import { randomBytes } from 'node:crypto';
 import type { Response, Router } from 'express';
-import { z } from 'zod';
 import { config } from '../config.ts';
 import { db, logAudit } from '../db.ts';
 import { adapters } from '../adapters/shared.ts';
 import { hashPassword, authenticateToken, verifyPropertyAccess, type AuthRequest } from '../auth.ts';
 import { requireExistingPropertyWrite, staffOnly } from '../http/middleware.ts';
-import { tenantApplicationSchema } from '../http/schemas.ts';
+import {
+  tenantApplicationSchema as submitSchema,
+  applicationVerifySchema as verifySchema,
+  applicationResendSchema as resendSchema,
+  applicationApproveSchema as approveSchema,
+  applicationRejectSchema as rejectSchema,
+} from '../http/schemas.ts';
 import { log } from '../http/logger.ts';
 import { AttemptThrottle } from '../rateLimit.ts';
 import { TenantCreationError } from '../tenants.ts';
@@ -20,18 +25,6 @@ import {
   submitApplication,
   verifyApplicationEmail,
 } from '../applications.ts';
-
-const submitSchema = tenantApplicationSchema;
-const verifySchema = z.strictObject({ code: z.string().regex(/^[1-9]\d{0,14}\.[A-Za-z0-9_-]{20,64}$/) });
-const resendSchema = z.strictObject({ email: z.string().trim().toLowerCase().email().max(254) });
-const approveSchema = z.strictObject({
-  roomId: z.coerce.number().int().positive(),
-  bedId: z.coerce.number().int().positive(),
-  rent: z.coerce.number().min(0).max(10_000_000),
-  deposit: z.coerce.number().min(0).max(10_000_000).default(0),
-  joinedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-});
-const rejectSchema = z.strictObject({ note: z.string().trim().max(1000).optional().default('') });
 
 const publicThrottle = new AttemptThrottle({ maxAttempts: 10, windowMs: 60 * 60_000 });
 const emailConfigured = () => config.EMAIL_PROVIDER === 'smtp';

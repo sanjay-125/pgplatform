@@ -4,10 +4,10 @@ import { useRouter } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { ArchivedNotice, NoProperty, useActiveProperty } from '../../components/StaffGate';
 import { PeriodPicker } from '../../components/common';
-import { Card, EmptyState, ErrorState, ListRow, Row, Screen, SectionHeader, SkeletonList, StatCard, Txt, Badge } from '../../components/ui';
+import { Badge, BrandBanner, Button, Card, EmptyState, ErrorState, ListRow, ProgressBar, Row, Screen, SectionHeader, SkeletonList, StatCard, Txt } from '../../components/ui';
 import { useComplaints, usePayments, useSummary, propertyKey } from '../../hooks/queries';
 import { errorMessage } from '../../hooks/useAction';
-import { currentPeriod, formatMoney } from '../../lib/format';
+import { currentPeriod, formatMoney, formatPeriod } from '../../lib/format';
 import { colors, spacing } from '../../theme';
 
 export default function Dashboard() {
@@ -27,14 +27,22 @@ export default function Dashboard() {
     );
   }
 
-  const pending = payments.data?.filter((p) => p.status === 'pending').length ?? 0;
-  const openTickets = complaints.data?.filter((c) => c.status !== 'resolved').length ?? 0;
+  const pending = payments.data?.filter((p) => p.status === 'pending').length;
+  const openTickets = complaints.data?.filter((c) => c.status !== 'resolved').length;
   const s = summary.data;
   const refreshing = summary.isRefetching || payments.isRefetching;
 
   return (
     <Screen refreshing={refreshing} onRefresh={() => queryClient.invalidateQueries({ queryKey: propertyKey(id) })}>
       {property?.status === 'archived' ? <ArchivedNotice /> : null}
+      <BrandBanner>
+        <Txt variant="title" style={{ color: '#fff' }}>Property Overview</Txt>
+        <Txt style={{ color: '#c7d2fe' }}>{property?.name}</Txt>
+        <Row style={{ flexWrap: 'wrap' }}>
+          <Button title="Check-in requests" icon="person-add-outline" small onPress={() => router.push('/manage/applications')} />
+          <Button title="Expenses" icon="receipt-outline" variant="secondary" small onPress={() => router.push('/manage/expenses')} />
+        </Row>
+      </BrandBanner>
       <PeriodPicker value={period} onChange={setPeriod} />
 
       {summary.isPending ? (
@@ -44,17 +52,23 @@ export default function Dashboard() {
       ) : (
         <>
           <Row style={{ flexWrap: 'wrap' }}>
-            <StatCard label="Occupancy" value={`${s.occupancyRate}%`} icon="bed-outline" tone="info" />
-            <StatCard label="Beds occupied" value={`${s.occupiedBeds} / ${s.totalBeds}`} icon="people-outline" tone="neutral" />
+            <StatCard label="Occupancy rate" value={`${s.occupancyRate}%`} icon="bed-outline" tone="info" />
+            <StatCard label="Rent collected" value={formatMoney(s.collectedRent)} icon="checkmark-circle-outline" tone="success" />
           </Row>
           <Row style={{ flexWrap: 'wrap' }}>
-            <StatCard label="Rent collected" value={formatMoney(s.collectedRent)} icon="checkmark-circle-outline" tone="success" />
             <StatCard label="Outstanding" value={formatMoney(s.outstandingRent)} icon="time-outline" tone={s.outstandingRent > 0 ? 'warning' : 'success'} />
+            <StatCard label="Beds occupied" value={`${s.occupiedBeds} / ${s.totalBeds}`} icon="people-outline" tone="neutral" />
           </Row>
           <Row style={{ flexWrap: 'wrap' }}>
             <StatCard label="Expenses" value={formatMoney(s.totalExpenses)} icon="receipt-outline" tone="danger" />
             <StatCard label="Net cash flow" value={formatMoney(s.netCashFlow)} icon="trending-up-outline" tone={s.netCashFlow >= 0 ? 'success' : 'danger'} />
           </Row>
+          <Card style={{ gap: spacing.md }}>
+            <SectionHeader title="Monthly rent collection" action={{ label: 'View payments', onPress: () => router.push('/(staff)/rent') }} />
+            <Txt variant="caption">Selected period: {formatPeriod(period)}</Txt>
+            <ProgressBar value={s.collectedRent} total={s.expectedRent} label="Rent collection progress" />
+            <Txt variant="muted">{formatMoney(s.collectedRent)} collected of {formatMoney(s.expectedRent)} expected</Txt>
+          </Card>
         </>
       )}
 
@@ -63,15 +77,17 @@ export default function Dashboard() {
           icon="shield-checkmark-outline"
           title="Payments to verify"
           subtitle="Tenant-submitted UTRs awaiting approval"
-          right={<Badge label={String(pending)} tone={pending > 0 ? 'warning' : 'neutral'} />}
-          onPress={() => router.push('/rent')}
+          right={<Badge label={pending === undefined ? (payments.isPending ? 'Loading' : 'Unavailable') : String(pending)} tone={pending !== undefined && pending > 0 ? 'warning' : 'neutral'} />}
+          onPress={() => router.push('/(staff)/rent')}
         />
         <ListRow
           icon="construct-outline"
           title="Open maintenance tickets"
-          right={<Badge label={String(openTickets)} tone={openTickets > 0 ? 'warning' : 'neutral'} />}
-          onPress={() => router.push('/manage/complaints')}
+          right={<Badge label={openTickets === undefined ? (complaints.isPending ? 'Loading' : 'Unavailable') : String(openTickets)} tone={openTickets !== undefined && openTickets > 0 ? 'warning' : 'neutral'} />}
+          onPress={() => router.push('/(staff)/maintenance')}
         />
+        {payments.isError ? <Txt variant="caption">Payments: {errorMessage(payments.error)}</Txt> : null}
+        {complaints.isError ? <Txt variant="caption">Tickets: {errorMessage(complaints.error)}</Txt> : null}
         <ListRow icon="notifications-outline" title="Send rent reminders" onPress={() => router.push('/manage/reminders')} />
       </Card>
 

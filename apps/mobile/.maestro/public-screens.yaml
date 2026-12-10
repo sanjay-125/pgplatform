@@ -6,5 +6,6 @@ name: Applicant and password-reset screens open from sign-in
 - tapOn: "New tenant? Apply with an invitation code"
 - assertVisible: "Invitation code"
 - back
+- tapOn: "Sign in as Tenant"
 - tapOn: "Forgot your password?"
 - assertVisible: "Send reset code"

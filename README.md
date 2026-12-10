@@ -130,6 +130,11 @@ npm start --workspace staydesk-mobile
 ```
 The mobile app in [`apps/mobile`](./apps/mobile/README.md) is intended to replace the existing Vite web client, which remains available for now. It uses the same `/api/v1` API; set `EXPO_PUBLIC_API_URL` for physical devices. When using `expo start --web` against a local API, add the Expo web origin (`http://localhost:8081`) to `CORS_ORIGINS`. The separate SaaS-owner console is not yet implemented.
 
+The mobile sign-in and dashboards are being visually aligned with the existing web design; see
+the [mobile README](./apps/mobile/README.md) for role navigation and remaining device review.
+The mobile app also has EAS profiles for an internal APK and a production Android App Bundle;
+configure the API URL, Expo project, and signing credentials before using them.
+
 The root npm workspace shares the API client and schemas with mobile. `.npmrc` uses npm's shallow install strategy so Expo's Metro dependencies stay resolvable within the mobile workspace while the legacy web app keeps React 18 and mobile keeps React 19.
 
 ### Hosting for remote testing

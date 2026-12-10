@@ -219,12 +219,22 @@ now lives under `apps/api/` and the SQLite data remains under `backend/data/`.
 - Implemented: accessibility pass (44 px touch targets, heading roles, field
   hints/errors announced, higher-contrast secondary text). A screen-reader
   audit on a real device is still needed.
+- In progress: restore the existing web app's visual design in the native app.
+  The welcome/sign-in screens, role tabs and tenant/staff dashboards have been
+  refreshed; other screens and real-device visual/navigation review remain.
+  `StayDesk-Instabox-ui-e7e02d25.apk` includes these changes; installation and
+  device review of this build remain to be verified.
 - Implemented: a debug-signed **test APK** (arm64, ~34 MB, `StayDesk-test.apk`)
   built from a short `C:\sd` path with CMake output redirected to `C:\b`. It
   points at `http://10.142.227.110:5000/api/v1` (this PC's Wi-Fi address) with
   cleartext HTTP allowed, so it only works on the same network with the API
   running. It has not been installed or run on a device here.
-- Open: EAS build profiles, final brand assets and store listings (see
+- A newer debug-signed ARM64 test APK, `StayDesk-Instabox-ui-e7e02d25.apk`,
+  targets the previously used InstaBox HTTPS API. It requires the backend to be
+  running and has not been tested on a device.
+- Implemented: EAS preview APK and production Android App Bundle profiles;
+  cloud builds and signing still require an Expo project and credentials.
+- Open: final brand assets and store listings (see
   `PLAY_STORE_LISTING_DRAFT.md`, `RELEASE_CHECKLIST.md`), iOS builds, release
   signing (the test APK uses the debug key), and real-device layout review.
 
@@ -276,8 +286,10 @@ now lives under `apps/api/` and the SQLite data remains under `backend/data/`.
   (profile, password, email and tenant-application rules) are shared through
   `packages/api-client` and `packages/shared` (npm workspaces).
   `apps/saas-web` reuses the root install.
-- Open: share the remaining request schemas. Retiring the legacy `src/`
-  React/Vite client is on hold pending a separate decision.
+- Shared request schemas now cover the central API schemas and the Zod
+  schemas previously defined in route modules; API exports remain compatible.
+  Endpoint-specific manual validation remains in the API. Retiring the legacy
+  `src/` React/Vite client is on hold pending a separate decision.
 
 ### Phase 10: PostgreSQL migration and production architecture — deferred
 

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createApiClient, type ApiTransport, type RequestOptions } from '@staydesk/api-client';
-import { profileUpdateSchema } from '@staydesk/shared/schemas';
+import { profileUpdateSchema, roomCreateSchema, tenantPaymentSubmitSchema } from '@staydesk/shared/schemas';
+import { roomCreateSchema as apiRoomCreateSchema, tenantPaymentSubmitSchema as apiTenantPaymentSubmitSchema } from '../http/schemas.ts';
 
 describe('shared API client', () => {
   it('exposes shared validation through the package boundary', () => {
@@ -8,7 +9,18 @@ describe('shared API client', () => {
       name: 'Resident',
       phone: '123',
     });
+
     expect(profileUpdateSchema.safeParse({ name: '', phone: '123' }).success).toBe(false);
+  });
+
+  it('shares request validation with the API without changing accepted inputs', () => {
+    expect(apiRoomCreateSchema).toBe(roomCreateSchema);
+    expect(apiTenantPaymentSubmitSchema).toBe(tenantPaymentSubmitSchema);
+    expect(roomCreateSchema.parse({ roomNumber: ' 101 ', capacity: '2' })).toMatchObject({ roomNumber: '101', capacity: 2, floor: 1 });
+    expect(tenantPaymentSubmitSchema.parse({ amount: '125.50', ref: ' UTR123 ' })).toMatchObject({ amount: 125.5, ref: 'UTR123', method: 'UPI' });
+    for (const amount of ['1e3', '-1', '1.999']) {
+      expect(tenantPaymentSubmitSchema.safeParse({ amount, ref: 'UTR123' }).success).toBe(false);
+    }
   });
 
   it('passes authentication and stay-review requests through the injected transport', async () => {

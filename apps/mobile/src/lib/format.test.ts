@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, formatMoney, formatPeriod, isIsoDate, parseAmount, shiftPeriod } from './format';
+import { formatDate, formatMoney, formatPeriod, isIsoDate, parseAmount, progressRatio, shiftPeriod } from './format';
 
 describe('mobile format helpers', () => {
   it('formats rupees in the Indian grouping', () => {
@@ -17,6 +17,14 @@ describe('mobile format helpers', () => {
   it('shifts periods across year boundaries', () => {
     expect(shiftPeriod('2026-01', -1)).toBe('2025-12');
     expect(shiftPeriod('2026-12', 1)).toBe('2027-01');
+  });
+
+  it('keeps rent progress between zero and one even with invalid or excessive amounts', () => {
+    expect(progressRatio(250, 1000)).toBe(0.25);
+    expect(progressRatio(1500, 1000)).toBe(1);
+    expect(progressRatio(-10, 1000)).toBe(0);
+    expect(progressRatio(100, 0)).toBe(0);
+    expect(progressRatio(Number.NaN, 1000)).toBe(0);
   });
 
   it('validates calendar dates', () => {

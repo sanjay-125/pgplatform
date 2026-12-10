@@ -6,6 +6,11 @@ export const formatMoney = (value: number | null | undefined) => {
   return Number.isInteger(amount) ? rupeeWhole.format(amount) : rupee.format(amount);
 };
 
+export const progressRatio = (amount: number, total: number) =>
+  Number.isFinite(amount) && Number.isFinite(total) && total > 0
+    ? Math.max(0, Math.min(1, amount / total))
+    : 0;
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** `2026-01-15` or an ISO timestamp -> `15 Jan 2026`. Date-only parts are never shifted by timezone. */

@@ -22,6 +22,7 @@ export default function More() {
     { title: 'Backup & export', subtitle: 'Download an Excel backup', icon: 'download-outline', href: '/manage/backup' },
   ];
   const platform: Item[] = [
+    { title: 'Portfolio', subtitle: 'Properties and occupancy', icon: 'business-outline', href: '/super/portfolio' },
     { title: 'Property admins', subtitle: 'Appoint, suspend and set permissions', icon: 'shield-outline', href: '/super/admins' },
     { title: 'Admin requests', subtitle: 'Approve or reject sign-ups', icon: 'person-add-outline', href: '/super/requests' },
     { title: 'Account deletion requests', subtitle: 'Review tenant and admin requests', icon: 'person-remove-outline', href: '/super/deletion-requests' },

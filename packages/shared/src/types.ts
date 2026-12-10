@@ -238,7 +238,8 @@ export interface NewTenantInput extends TenantInput {
   createPortalAccount?: boolean;
 }
 
-export type PaymentMethod = 'UPI' | 'Cash' | 'Bank transfer' | 'Cheque' | 'Other';
+export const PAYMENT_METHODS = ['UPI', 'Cash', 'Bank transfer', 'Cheque', 'Other'] as const;
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 export type PaymentStatus = 'paid' | 'pending' | 'rejected';
 
 export interface Payment {

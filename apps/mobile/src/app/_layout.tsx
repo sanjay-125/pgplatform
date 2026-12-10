@@ -76,6 +76,7 @@ function Gate() {
         </Stack.Protected>
       <Stack.Protected guard={isStaff}>
         <Stack.Screen name="(staff)" options={{ headerShown: false }} />
+        <Stack.Screen name="staff-menu" options={{ title: 'Menu' }} />
         <Stack.Screen name="manage/rooms" options={{ title: 'Rooms & Beds' }} />
         <Stack.Screen name="manage/reminders" options={{ title: 'Rent Reminders' }} />
         <Stack.Screen name="manage/expenses" options={{ title: 'Expenses' }} />
@@ -86,6 +87,7 @@ function Gate() {
         <Stack.Screen name="manage/backup" options={{ title: 'Backup & Export' }} />
       </Stack.Protected>
       <Stack.Protected guard={isSuper}>
+        <Stack.Screen name="super/portfolio" options={{ title: 'Portfolio' }} />
         <Stack.Screen name="super/admins" options={{ title: 'Property Admins' }} />
         <Stack.Screen name="super/requests" options={{ title: 'Admin Requests' }} />
         <Stack.Screen name="super/deletion-requests" options={{ title: 'Account Deletion Requests' }} />
@@ -93,6 +95,7 @@ function Gate() {
       </Stack.Protected>
       <Stack.Protected guard={isTenant}>
         <Stack.Screen name="(tenant)" options={{ headerShown: false }} />
+        <Stack.Screen name="tenant-menu" options={{ title: 'Menu' }} />
         <Stack.Screen name="tenant-area/notices" options={{ title: 'Notices' }} />
         <Stack.Screen name="tenant-area/roommates" options={{ title: 'Roommates' }} />
         <Stack.Screen name="tenant-area/ledger" options={{ title: 'Rent Ledger' }} />
@@ -107,7 +110,6 @@ function Gate() {
 }
 
 function SessionEffects({ userId }: { userId: number | undefined }) {
-  const router = useRouter();
   useOfflineCache(userId);
 
   useEffect(() => {
@@ -117,6 +119,11 @@ function SessionEffects({ userId }: { userId: number | undefined }) {
       .catch(() => {});
   }, [userId]);
 
+  return Platform.OS === 'web' ? null : <NativeNotificationHandler userId={userId} />;
+}
+
+function NativeNotificationHandler({ userId }: { userId: number | undefined }) {
+  const router = useRouter();
   const lastResponse = Notifications.useLastNotificationResponse();
   const handled = useRef<string | null>(null);
   useEffect(() => {

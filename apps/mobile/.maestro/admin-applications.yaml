@@ -3,14 +3,14 @@ name: Admin signs in and opens tenant applications
 ---
 - launchApp:
     clearState: true
+- tapOn: "Admin"
+- tapOn: "Sign in as Admin"
 - tapOn: "Email"
 - inputText: "admin@staydesk.in"
 - tapOn: "Password"
 - inputText: "Admin@123"
-- tapOn:
-    text: "Sign in"
-    index: 1
+- tapOn: "Sign in"
 - assertVisible: "Dashboard"
-- tapOn: "More"
+- tapOn: "Open menu"
 - tapOn: "Tenant applications"
 - assertVisible: "Invitations"

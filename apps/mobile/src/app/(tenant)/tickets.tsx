@@ -6,6 +6,7 @@ import { Sheet } from '../../components/Sheet';
 import { Button, Card, Chips, Fab, Field, Row, Txt } from '../../components/ui';
 import { useTenantComplaints } from '../../hooks/queries';
 import { useAction } from '../../hooks/useAction';
+import { useCreateFromRoute } from '../../hooks/useCreateFromRoute';
 import { useResetOnChange } from '../../hooks/useResetOnChange';
 import { tenantPortalApi } from '../../lib/api';
 import { newIdempotencyKey } from '../../lib/api/client';
@@ -18,7 +19,7 @@ const PRIORITIES = ['low', 'medium', 'high', 'urgent'];
 
 export default function Tickets() {
   const query = useTenantComplaints();
-  const [creating, setCreating] = useState(false);
+  const [creating, setCreating] = useCreateFromRoute();
   const [selected, setSelected] = useState<Complaint | null>(null);
 
   return (

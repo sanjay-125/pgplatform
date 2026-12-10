@@ -5,8 +5,9 @@ import { withImmediateTransaction } from './transactions.ts';
 
 type SqliteDatabase = InstanceType<typeof DatabaseSync>;
 
-export const PAYMENT_METHODS = ['UPI', 'Cash', 'Bank transfer', 'Cheque', 'Other'] as const;
-export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+import type { PaymentMethod } from '@staydesk/shared/types';
+export { PAYMENT_METHODS } from '@staydesk/shared/types';
+export type { PaymentMethod } from '@staydesk/shared/types';
 
 export class PaymentWriteError extends Error {
   readonly statusCode: number;

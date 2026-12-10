@@ -1,14 +1,8 @@
 import type { Response, Router } from 'express';
-import { z } from 'zod';
 import { db, logAudit } from '../db.ts';
 import { authenticateToken, requireRole, type AuthRequest } from '../auth.ts';
 import { createDeletionRequest, getDeletionReviewQueue, getOwnDeletionRequests, reviewDeletionRequest } from '../deletionRequests.ts';
-
-const requestSchema = z.strictObject({ reason: z.string().trim().max(1000).optional().default('') });
-const reviewSchema = z.strictObject({
-  decision: z.enum(['approve', 'reject']),
-  note: z.string().trim().max(1000).optional().default(''),
-});
+import { deletionRequestSchema as requestSchema, deletionReviewSchema as reviewSchema } from '../http/schemas.ts';
 
 export function registerDeletionRoutes(api: Router): void {
   api.post('/auth/deletion-requests', authenticateToken, requireRole('tenant', 'admin'), (req: AuthRequest, res: Response) => {

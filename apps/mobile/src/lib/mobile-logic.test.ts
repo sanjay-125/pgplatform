@@ -75,6 +75,7 @@ describe('translations', () => {
     expect(detectLocale(undefined)).toBe('en');
     expect(translate('hi', 'tab.rent')).toBe('किराया');
     expect(translate('en', 'tab.rent')).toBe('Rent');
+    expect(translate('hi', 'signin.signInAs', { role: translate('hi', 'signin.tenant') })).toBe('किरायेदार के रूप में साइन इन करें');
   });
 });
 

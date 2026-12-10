@@ -1,0 +1,18 @@
+appId: in.staydesk.mobile
+name: Super Admin opens portfolio from the menu
+---
+- launchApp:
+    clearState: true
+- tapOn: "Super Admin"
+- tapOn: "Sign in as Super Admin"
+- tapOn: "Email"
+- inputText: "superadmin@staydesk.in"
+- tapOn: "Password"
+- inputText: "SuperAdmin@123"
+- tapOn: "Sign in"
+- tapOn: "Open menu"
+- scrollUntilVisible:
+    element: "Portfolio"
+    direction: DOWN
+- tapOn: "Portfolio"
+- assertVisible: "Sharing rents"

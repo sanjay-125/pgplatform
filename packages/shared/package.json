@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./schemas": "./src/schemas.ts",
+    "./money": "./src/money.ts",
     "./types": "./src/types.ts"
   },
   "dependencies": {

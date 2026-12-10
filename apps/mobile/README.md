@@ -15,9 +15,14 @@ Expo (React Native + TypeScript) single app for all three roles. It is intended 
 
 | Role | Tabs | Also reachable |
 |---|---|---|
-| Tenant | Home (dues, pay rent), Payments, Tickets, Requests, More | Notices, Roommates, Rent Ledger, Receipt, Account |
-| Admin | Dashboard, Tenants, Rent (verify/record), More | Rooms & Beds, Reminders (WhatsApp), Expenses, Tickets, Stay Requests, Notices, Backup, Receipt, Account |
-| Super Admin | Same as Admin + Portfolio (properties, sharing rents, archive) with a property switcher | Admins, Admin requests, Account deletion reviews, Audit log |
+| Tenant | Dashboard (dues, pay rent), Tickets, Payment History, Requests, Notices | Header menu: Roommates and Rent Ledger; Account and Receipt |
+| Admin | Dashboard, Rooms, Tenants, Rent (verify/record), Tickets | Header menu: Reminders, Expenses, Stay Requests, Tenant Applications, Notices, Backup; Account and Receipt |
+| Super Admin | Same as Admin, with a property switcher | Header menu: Portfolio, Admins, Admin requests, Account deletion reviews, Audit log |
+
+The welcome screen uses the existing web app's role selection as a visual guide. The server
+determines the signed-in role; choosing a card does not change account permissions. Dashboard
+quick actions use the existing native workflows. Other screens are not yet a full visual match
+to the web app, and the refreshed layouts still need device review.
 
 Admin permission flags (`canEditRentDeposit`, `canDeleteRecords`, `canExportBackup`) and archived-property read-only mode are reflected in the UI; the server remains the authority.
 Staff can approve or reject stay requests with a tenant-visible remark. A decision does not change occupancy or check a tenant out.
@@ -57,6 +62,15 @@ src/auth         AuthProvider (session bootstrap, active property)
 ```
 
 API endpoints and domain types are shared from `../../packages/api-client` and `../../packages/shared` through the root npm workspace.
+
+## EAS build profiles
+
+`eas.json` defines an internal Android APK (`preview`) and a store-oriented
+Android App Bundle (`production`). Set `EXPO_PUBLIC_API_URL` in the matching
+EAS environment before building; it is embedded in the app and is not a secret.
+An Expo project, credentials and signing setup are required, and these profiles
+have not yet been verified with a cloud build. Push delivery additionally
+requires an EAS project ID and Firebase configuration.
 
 ## Building a test APK on Windows
 

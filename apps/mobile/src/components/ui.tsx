@@ -14,6 +14,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { progressRatio } from '../lib/format';
 import { colors, isDark, radius, shadow, spacing, toneColors, type Tone } from '../theme';
 
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
@@ -64,6 +65,24 @@ export function Card({ children, style, onPress }: { children: React.ReactNode; 
     );
   }
   return <View style={[styles.card, style]}>{children}</View>;
+}
+
+export function BrandBanner({ children }: { children: React.ReactNode }) {
+  return <View style={styles.brandBanner}>{children}</View>;
+}
+
+export function ProgressBar({ value, total, label }: { value: number; total: number; label: string }) {
+  const percent = Math.round(progressRatio(value, total) * 100);
+  return (
+    <View
+      accessibilityRole="progressbar"
+      accessibilityLabel={label}
+      accessibilityValue={{ min: 0, max: 100, now: percent }}
+      style={styles.progressTrack}
+    >
+      <View style={[styles.progressFill, { width: `${percent}%` }]} />
+    </View>
+  );
 }
 
 export function SectionHeader({ title, action }: { title: string; action?: { label: string; onPress: () => void } }) {
@@ -344,6 +363,9 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   screenContent: { padding: spacing.lg, gap: spacing.lg, paddingBottom: 96 },
   card: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.lg, borderWidth: 1, borderColor: colors.border, ...shadow },
+  brandBanner: { backgroundColor: '#17233b', backgroundImage: 'linear-gradient(90deg, #17233b, #1e33a1, #0f172a)', borderRadius: radius.lg, padding: spacing.lg, gap: spacing.sm, ...shadow },
+  progressTrack: { height: 12, borderRadius: radius.pill, backgroundColor: colors.neutralBg, overflow: 'hidden' },
+  progressFill: { height: '100%', borderRadius: radius.pill, backgroundColor: colors.success },
   pressed: { opacity: 0.75 },
   disabled: { opacity: 0.5 },
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
