@@ -1,0 +1,21 @@
+appId: in.staydesk.mobile
+name: Tenant signs in and opens payments
+---
+- launchApp:
+    clearState: true
+- tapOn: "Sign in as Tenant"
+- tapOn: "Email"
+- inputText: "arun@staydesk.in"
+- tapOn: "Password"
+- inputText: "Tenant@123"
+- tapOn: "Sign in"
+- assertVisible: "Payment History"
+- tapOn: "Raise ticket"
+- assertVisible: "Raise a ticket"
+- back
+- tapOn: "Dashboard"
+- tapOn: "Tenant requests"
+- assertVisible: "New request"
+- back
+- tapOn: "Payment History"
+- assertVisible: "Payment History"

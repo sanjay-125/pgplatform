@@ -2,6 +2,20 @@
 
 A full-stack PG (Paying Guest) and Hostel management application built with **React**, **TypeScript**, **Tailwind CSS**, **Node.js Express**, **Native SQLite (`node:sqlite`)**, and **JWT Authentication**.
 
+## 📂 Project Organization
+
+This repository contains multiple applications in a single workspace:
+
+| Folder | Purpose | Status |
+|--------|---------|--------|
+| **MobileAppSourceCode/mobile/** | React Native mobile app | ⭐ Active |
+| **apps/api/** | Backend API server | 🖥️ Active |
+| **SaasConsoleSourceCodes/** | Operator console | 🌐 Active |
+| **LegacyWebsiteSourceCode/** | Original web portal | 🗂️ Archived |
+| **packages/** | Shared utilities | 🔧 Shared |
+
+For detailed structure, see [PROJECT_STRUCTURE.md](./PROJECT_STRUCTURE.md) or [GITHUB_READY.md](./GITHUB_READY.md)
+
 The backend is under active development and currently uses SQLite plus generated development data. It is not yet the completed production backend. See [PHASES.md](./PHASES.md) for completed and upcoming work.
 
 **Current backend stack:** Node.js with native TypeScript type stripping, TypeScript, Express, SQLite via `node:sqlite` (file-backed, WAL), Zod request validation, JWT/bcrypt authentication, and Vitest. PostgreSQL is not currently connected; the existing SQLite data and seed dataset are used during development.
