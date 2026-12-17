@@ -14,7 +14,7 @@
     "android": {
       "package": "in.staydesk.mobile",
       "adaptiveIcon": {
-        "backgroundColor": "#254fe8",
+        "backgroundColor": "#2f5d50",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -30,10 +30,10 @@
       "expo-router",
       "expo-secure-store",
       "expo-sharing",
-      ["expo-splash-screen", { "image": "./assets/splash.png", "resizeMode": "contain", "backgroundColor": "#ffffff" }],
+      ["expo-splash-screen", { "image": "./assets/splash.png", "resizeMode": "contain", "backgroundColor": "#fbf8f1" }],
       "@react-native-community/datetimepicker",
       "expo-font",
-      ["expo-notifications", { "color": "#254fe8" }],
+      ["expo-notifications", { "color": "#2f5d50" }],
       ["expo-local-authentication", { "faceIDPermission": "Allow StayDesk to unlock the app with Face ID." }]
     ],
     "experiments": {

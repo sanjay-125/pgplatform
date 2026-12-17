@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   screenContent: { padding: spacing.lg, gap: spacing.lg, paddingBottom: 96 },
   card: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.lg, borderWidth: 1, borderColor: colors.border, ...shadow },
-  brandBanner: { backgroundColor: '#17233b', backgroundImage: 'linear-gradient(90deg, #17233b, #1e33a1, #0f172a)', borderRadius: radius.lg, padding: spacing.lg, gap: spacing.sm, ...shadow },
+  brandBanner: { backgroundColor: colors.heroStart, backgroundImage: `linear-gradient(90deg, ${colors.heroStart}, ${colors.heroMid}, ${colors.heroEnd})`, borderRadius: radius.lg, padding: spacing.lg, gap: spacing.sm, ...shadow },
   progressTrack: { height: 12, borderRadius: radius.pill, backgroundColor: colors.neutralBg, overflow: 'hidden' },
   progressFill: { height: '100%', borderRadius: radius.pill, backgroundColor: colors.success },
   pressed: { opacity: 0.75 },

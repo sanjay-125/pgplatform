@@ -37,7 +37,7 @@ export default function Dashboard() {
       {property?.status === 'archived' ? <ArchivedNotice /> : null}
       <BrandBanner>
         <Txt variant="title" style={{ color: '#fff' }}>Property Overview</Txt>
-        <Txt style={{ color: '#c7d2fe' }}>{property?.name}</Txt>
+        <Txt style={{ color: colors.onHeroMuted }}>{property?.name}</Txt>
         <Row style={{ flexWrap: 'wrap' }}>
           <Button title="Check-in requests" icon="person-add-outline" small onPress={() => router.push('/manage/applications')} />
           <Button title="Expenses" icon="receipt-outline" variant="secondary" small onPress={() => router.push('/manage/expenses')} />

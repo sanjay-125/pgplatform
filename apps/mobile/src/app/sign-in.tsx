@@ -47,7 +47,7 @@ export default function SignIn() {
               <View style={styles.welcome}>
                 <Txt variant="title" style={styles.welcomeTitle}>{t('signin.welcome')}</Txt>
                 <View style={styles.tagline}>
-                  <Ionicons name="sparkles-outline" size={14} color="#bdd0fe" />
+                  <Ionicons name="sparkles-outline" size={14} color={colors.heroAccent} />
                   <Txt style={styles.taglineText}>{t('signin.welcomeTagline')}</Txt>
                 </View>
               </View>
@@ -149,12 +149,12 @@ export default function SignIn() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#101a2c', backgroundImage: 'linear-gradient(135deg, #0f172a, #101a2c)' },
+  safe: { flex: 1, backgroundColor: colors.heroEnd, backgroundImage: `linear-gradient(135deg, ${colors.heroEnd}, ${colors.heroStart})` },
   content: { padding: spacing.lg, gap: spacing.lg, flexGrow: 1, justifyContent: 'center' },
   welcome: { alignItems: 'center', gap: spacing.sm, marginBottom: spacing.xl },
   welcomeTitle: { color: '#fff', textAlign: 'center' },
-  tagline: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 16, borderWidth: 1, borderColor: '#3b6cf6', paddingHorizontal: 10, paddingVertical: 6 },
-  taglineText: { color: '#bdd0fe', fontSize: 10, fontWeight: '700', flexShrink: 1 },
+  tagline: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 16, borderWidth: 1,   borderColor: colors.heroBorder, paddingHorizontal: 10, paddingVertical: 6 },
+    taglineText: { color: colors.heroAccent, fontSize: 10, fontWeight: '700', flexShrink: 1 },
   panel: { backgroundColor: colors.surface, borderRadius: 24, padding: spacing.lg, gap: spacing.md },
   roleRow: { flexDirection: 'row', gap: spacing.sm },
   role: { flex: 1, minHeight: 105, alignItems: 'center', justifyContent: 'center', borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bg, padding: 6, gap: 4 },
@@ -168,6 +168,6 @@ const styles = StyleSheet.create({
   detailIcon: { width: 40, height: 40, borderRadius: 12, backgroundColor: colors.brand100, alignItems: 'center', justifyContent: 'center' },
   signupLink: { color: colors.brand700, fontWeight: '700', textAlign: 'center', fontSize: 13, paddingVertical: 12 },
   textLink: { color: colors.brand700, fontWeight: '700', textAlign: 'center', paddingVertical: 8 },
-  back: { alignSelf: 'flex-start', borderColor: '#91b1fd', backgroundColor: '#dce6ff' },
+  back: { alignSelf: 'flex-start', borderColor: colors.brand500, backgroundColor: colors.brand100 },
   footer: { color: '#94a3b8', textAlign: 'center', marginTop: spacing.lg },
 });

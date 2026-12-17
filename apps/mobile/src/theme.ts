@@ -1,56 +1,71 @@
 import { Appearance } from 'react-native';
 
+// Forest green + warm cream, with a terracotta accent.
 const light = {
-  brand50: '#eef3ff',
-  brand100: '#dce6ff',
-  brand500: '#3b6cf6',
-  brand600: '#254fe8',
-  brand700: '#1d3cc8',
-  brand900: '#17233b',
-  bg: '#f8fafc',
+  brand50: '#eef5f0',
+  brand100: '#dcebe1',
+  brand500: '#3f7a64',
+  brand600: '#2f5d50',
+  brand700: '#244a40',
+  brand900: '#16302a',
+  bg: '#fbf8f1',
   surface: '#ffffff',
-  border: '#e2e8f0',
-  text: '#0f172a',
-  textMuted: '#64748b',
-  textFaint: '#6b7b92',
-  success: '#059669',
-  successBg: '#d1fae5',
-  warning: '#d97706',
-  warningBg: '#fef3c7',
-  danger: '#dc2626',
-  dangerBg: '#fee2e2',
-  info: '#2563eb',
-  infoBg: '#dbeafe',
-  neutralBg: '#f1f5f9',
+  border: '#e8e2d4',
+  text: '#1f2a26',
+  textMuted: '#5a6761',
+  textFaint: '#66726c',
+  success: '#2f7d5d',
+  successBg: '#dcf1e6',
+  warning: '#a8681a',
+  warningBg: '#fbefd2',
+  danger: '#b94434',
+  dangerBg: '#fbe4df',
+  info: '#2f6f8f',
+  infoBg: '#dfeef5',
+  neutralBg: '#f1ede2',
+  heroStart: '#16302a',
+  heroMid: '#2f5d50',
+  heroEnd: '#101c18',
+  onHeroMuted: '#cfe3d8',
+  heroAccent: '#efb795',
+  heroBorder: '#d9825b',
 };
 
-const dark: typeof light = {
-  brand50: '#16264d',
-  brand100: '#1c2f63',
-  brand500: '#6a93ff',
-  brand600: '#3b63e8',
-  brand700: '#8fb0ff',
-  brand900: '#e6edf7',
-  bg: '#0b1220',
-  surface: '#111a2e',
-  border: '#25324a',
-  text: '#e6edf7',
-  textMuted: '#a3b3cc',
-  textFaint: '#7a8aa6',
-  success: '#34d399',
-  successBg: '#0f3a2c',
-  warning: '#fbbf24',
-  warningBg: '#43310c',
-  danger: '#f87171',
-  dangerBg: '#4a1a1a',
-  info: '#60a5fa',
-  infoBg: '#16305c',
-  neutralBg: '#1a2640',
+type Palette = typeof light;
+
+const dark: Palette = {
+  brand50: '#1a2b26',
+  brand100: '#223a33',
+  brand500: '#6fb59a',
+  brand600: '#36806a',
+  brand700: '#8fcdb5',
+  brand900: '#e8f1ec',
+  bg: '#101614',
+  surface: '#172019',
+  border: '#2a3a33',
+  text: '#e8efe9',
+  textMuted: '#a6b8ae',
+  textFaint: '#7f9187',
+  success: '#5fcf9f',
+  successBg: '#14392b',
+  warning: '#f0b95a',
+  warningBg: '#3f3213',
+  danger: '#f08a7a',
+  dangerBg: '#4a2019',
+  info: '#7cc0dc',
+  infoBg: '#173543',
+  neutralBg: '#1e2a24',
+  heroStart: '#16302a',
+  heroMid: '#2f5d50',
+  heroEnd: '#101c18',
+  onHeroMuted: '#cfe3d8',
+  heroAccent: '#efb795',
+  heroBorder: '#d9825b',
 };
 
 // The palette follows the device appearance when the app starts; styles are created once per launch.
 export const isDark = Appearance.getColorScheme() === 'dark';
-export const colors: typeof light = isDark ? dark : light;
+export const colors: Palette = isDark ? dark : light;
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 export const radius = { sm: 8, md: 12, lg: 16, pill: 999 } as const;
@@ -66,7 +81,7 @@ export const toneColors: Record<Tone, { fg: string; bg: string }> = {
 };
 
 export const shadow = {
-  shadowColor: '#0f172a',
+  shadowColor: '#16302a',
   shadowOpacity: 0.06,
   shadowRadius: 8,
   shadowOffset: { width: 0, height: 2 },

@@ -24,9 +24,9 @@ export default function TenantHome() {
   return (
     <Screen refreshing={stay.isRefetching} onRefresh={() => queryClient.invalidateQueries({ queryKey: ['tenant'] })}>
       <BrandBanner>
-        <Txt variant="caption" style={{ color: '#c7d2fe', fontWeight: '700' }}>TENANT PORTAL</Txt>
+        <Txt variant="caption" style={{ color: colors.onHeroMuted, fontWeight: '700' }}>TENANT PORTAL</Txt>
         <Txt variant="title" style={{ color: '#fff' }}>Welcome, {user?.name.split(' ')[0]}</Txt>
-        <Txt style={{ color: '#c7d2fe' }}>Your stay, payments and requests in one place.</Txt>
+        <Txt style={{ color: colors.onHeroMuted }}>Your stay, payments and requests in one place.</Txt>
         <Row style={{ flexWrap: 'wrap' }}>
           <Button title="Raise ticket" icon="construct-outline" small onPress={() => router.navigate({ pathname: '/(tenant)/tickets', params: { create: '1' } })} />
           <Button title="Tenant requests" icon="clipboard-outline" small onPress={() => router.navigate({ pathname: '/(tenant)/requests', params: { create: '1' } })} />
