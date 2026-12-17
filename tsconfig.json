@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.base.json",
-  "include": ["web/src", "saas-console/src", "backend", "packages"],
+  "include": ["saas-console/src", "backend", "packages"],
   "exclude": ["**/node_modules", "**/dist"]
 }

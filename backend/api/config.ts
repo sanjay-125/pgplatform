@@ -13,7 +13,7 @@ const environmentSchema = z.object({
   DB_PATH: z.string().min(1).default('backend/data/staydesk.db'),
   CORS_ORIGINS: z
     .string()
-    .default('http://localhost:5173')
+    .default('http://localhost:5174')
     .transform((value) => value.split(',').map((origin) => origin.trim()).filter(Boolean))
     .refine((origins) => origins.length > 0),
   SEED_DEMO_DATA: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),

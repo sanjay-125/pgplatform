@@ -24,7 +24,7 @@ Conventions used below:
 | `X-Request-Id` (request) | Accepted if it matches `^[A-Za-z0-9._-]{1,64}$`; otherwise a UUID is generated. |
 | `X-Request-Id` (response) | Always set (echo or generated). |
 | Content type | JSON in and out (`express.json`, body limit **100 kb**). Bodies with another content type are not parsed: `req.body` is `{}` and validation errors follow. Exception: `GET /backup/export` returns an `.xlsx` binary. |
-| CORS | `cors({ origin: CORS_ORIGINS })` (comma separated list, default `http://localhost:5173`). |
+| CORS | `cors({ origin: CORS_ORIGINS })` (comma separated list, default `http://localhost:5174`). |
 | Static files | If a `dist/` directory exists in the working directory, it is served and non-`/api/` GETs fall back to `index.html`. |
 
 ### 1.2 Error envelope
@@ -1049,7 +1049,7 @@ Loaded from `.env` in the working directory (if present) and `process.env`; inva
 | `PORT` | `5000` | 1–65535 |
 | `JWT_SECRET` | — (required) | ≥32 chars. In production a value matching `/change.?me\|replace\|example\|placeholder/i` is rejected. Also signs pagination cursors. |
 | `DB_PATH` | `backend/data/staydesk.db` | resolved against the working directory |
-| `CORS_ORIGINS` | `http://localhost:5173` | comma-separated allowed origins |
+| `CORS_ORIGINS` | `http://localhost:5174` | comma-separated allowed origins |
 | `SEED_DEMO_DATA` | `false` | `true`/`false`; forbidden in production |
 | `AUTH_MAX_FAILED_ATTEMPTS` | `10` | 1–1000; sign-in, change-password, refresh throttles |
 | `AUTH_LOCKOUT_MINUTES` | `15` | 1–1440; window for the same throttles |

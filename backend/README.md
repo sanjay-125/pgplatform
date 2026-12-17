@@ -10,7 +10,7 @@ Everything server-side lives in this folder: the REST API, the database schema (
 backend/
 ├── api/                      # The server
 │   ├── index.ts              # Entry: initDb(), optional demo seed, listen on PORT, graceful shutdown
-│   ├── app.ts                # createApp(): request context, /api/v1 and /api routers, static web bundle, error handlers
+│   ├── app.ts                # createApp(): request context, /api/v1 and /api routers, error handlers
 │   ├── config.ts             # Validated environment variables (Zod)
 │   ├── routes/               # HTTP routes by domain (*.routes.ts) – no SQL, they call repositories
 │   ├── http/                 # Middleware, request schemas, errors, pagination, idempotency, request IDs, logger
@@ -60,7 +60,7 @@ Run all commands from the repository root (`pgplatform/`).
 | Tests | `npm test` |
 | Everything CI runs | `npm run ci` |
 
-The API listens on `http://localhost:5000`. Routes are served under `/api/v1` (and the unversioned `/api`). `GET /api/health` reports liveness and `GET /api/health/ready` checks database connectivity. When `web/dist/` exists, the API also serves the web bundle.
+The API listens on `http://localhost:5000`. Routes are served under `/api/v1` (and the unversioned `/api`). `GET /api/health` reports liveness and `GET /api/health/ready` checks database connectivity. The API serves JSON only.
 
 ## Configuration
 
@@ -71,7 +71,7 @@ Copy [`../.env.example`](../.env.example) to `.env` in the repository root; it i
 | `NODE_ENV`, `PORT` | Runtime mode and port (default 5000) |
 | `JWT_SECRET` | Required; at least 32 random characters |
 | `DB_PATH` | SQLite file (default `backend/data/staydesk.db`) |
-| `CORS_ORIGINS` | Allowed browser origins |
+| `CORS_ORIGINS` | Allowed browser origins (default: the operator console, `http://localhost:5174`) |
 | `SEED_DEMO_DATA` | `true` seeds a new dev database; refused when `NODE_ENV=production` |
 | `AUTH_MAX_FAILED_ATTEMPTS`, `AUTH_LOCKOUT_MINUTES` | Sign-in lockout |
 | `ACCESS_TOKEN_MINUTES`, `REFRESH_TOKEN_DAYS` | Token lifetimes (rotating refresh tokens with reuse detection) |
