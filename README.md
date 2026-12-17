@@ -4,19 +4,48 @@ A full-stack PG (Paying Guest) and Hostel management application built with **Re
 
 ## 📂 Project Organization
 
-This repository contains multiple applications in a single workspace:
+One repository, one folder per product surface. Work on a single area by staying inside its folder; shared code lives in `packages/`.
 
-| Folder | Purpose | Status |
-|--------|---------|--------|
-| **MobileAppSourceCode/mobile/** | React Native mobile app | ⭐ Active |
-| **apps/api/** | Backend API server | 🖥️ Active |
-| **SaasConsoleSourceCodes/** | Operator console | 🌐 Active |
-| **LegacyWebsiteSourceCode/** | Original web portal | 🗂️ Archived |
-| **packages/** | Shared utilities | 🔧 Shared |
+| Folder | What it is | Status |
+|--------|------------|--------|
+| **[backend/](./backend)** | Express + SQLite API, DDL/migrations, seed data, API reference and backend tests. Everything server-side lives here. | 🖥️ Active |
+| **[mobile/](./mobile)** | Expo / React Native app for owners, staff and tenants (forest-green theme). | ⭐ Active |
+| **[web/](./web)** | Vite + React + Tailwind web portal that the API can serve from `web/dist`. | 🌐 Active |
+| **[saas-console/](./saas-console)** | Platform-operator console (Vite + React) for the StayDesk team. | 🌐 Active |
+| **[packages/](./packages)** | `@staydesk/shared` (domain types, Zod schemas, money helpers) and `@staydesk/api-client` (typed endpoint client) used by backend, web, console and mobile. | 🔧 Shared |
+| **[docs/](./docs)** | Project documentation, grouped by purpose (see below). | 📚 Docs |
+| **[archive/](./archive)** | Frozen snapshots of the earlier `MobileAppSourceCode` and `SaasConsoleSourceCodes` layouts. Read-only reference, excluded from tests and builds. | 🗂️ Archived |
+| **[.github/](./.github)** | CI workflow (typecheck, tests, builds, mobile lint). | ⚙️ Tooling |
 
-For detailed structure, see [PROJECT_STRUCTURE.md](./PROJECT_STRUCTURE.md) or [GITHUB_READY.md](./GITHUB_READY.md)
+The original legacy website is kept as a standalone project one level up (`../LegacyWebsiteSourceCode`), outside this repository.
 
-The backend is under active development and currently uses SQLite plus generated development data. It is not yet the completed production backend. See [PHASES.md](./PHASES.md) for completed and upcoming work.
+### Folder guide
+
+**`backend/`**
+- `api/` – the server: `index.ts` (entry), `app.ts`, `config.ts`, `routes/` (HTTP routes, no SQL), `http/` (middleware, validation, errors), `adapters/` (email/SMS/push/storage), domain repositories (`rooms.ts`, `tenants.ts`, `payments.ts`, …), `seed.ts`, and `test/` (unit and black-box integration tests).
+- `database/` – everything schema-related: `db.ts` (connection, core DDL, `initDb()`), `moduleSchemas.ts` (DDL for invitations, applications, operators, password resets, push tokens and idempotency keys), `migrations.ts` (data migrations), `schema.sql` (complete generated DDL, 22 tables plus indexes and triggers) and `exportSchema.ts` (regenerates it with `npm run db:schema`).
+- `data/` – local SQLite files (`staydesk.db`); git-ignored.
+- `docs/API.md` – endpoint reference, kept in sync with the routes by a test.
+
+**`mobile/`** – `src/app` (Expo Router screens by role), `src/components`, `src/theme.ts` (colour palette), `src/i18n`, `src/lib`, `assets/`, `.maestro/` (UI flows), `eas.json` (build profiles).
+
+**`web/`** – `src/` (`pages/` for admin, tenant and superadmin portals, `components/`, `context/`, `services/`), plus Vite and Tailwind config.
+
+**`saas-console/`** – small operator-only app (`src/main.tsx`, `src/api.ts`) running on port 5174.
+
+**`docs/`** – `architecture/` (structure, phases, roles, discovery notes), `guides/` (developer quickstart, quick reference), `release/` (store listing, privacy policy, checklists), `history/` (past reorganisation and migration reports). Files ending in `_OldLayoutConfiguration` were written for the pre-reorganisation layout (`apps/`, `MobileAppSourceCode/`, …) and are kept for history; this README is the source of truth for the current structure.
+
+### Quick commands (run from this folder)
+
+| Task | Command |
+|------|---------|
+| Install everything | `npm install` |
+| API + web together | `npm run dev` (API `:5000`, web `:5173`) |
+| API only / web only | `npm run dev:server` / `npm run dev:client` |
+| Operator console | `npm run dev:saas` (`:5174`) |
+| Mobile app | `npm start --workspace staydesk-mobile` |
+| Regenerate DDL | `npm run db:schema` |
+| Typecheck + tests + builds | `npm run ci` |
 
 **Current backend stack:** Node.js with native TypeScript type stripping, TypeScript, Express, SQLite via `node:sqlite` (file-backed, WAL), Zod request validation, JWT/bcrypt authentication, and Vitest. PostgreSQL is not currently connected; the existing SQLite data and seed dataset are used during development.
 
@@ -27,7 +56,7 @@ The backend is under active development and currently uses SQLite plus generated
 StayDesk is being modernized from a static prototype; production hardening is still in progress:
 
 ```
-├── client (src/)
+├── web/src/                # Web portal
 │   ├── components/         # Reusable UI components & modals (ReceiptModal, RoomModal, TenantModal, etc.)
 │   ├── context/            # Global Auth & Multi-Property Context
 │   ├── pages/
@@ -37,7 +66,7 @@ StayDesk is being modernized from a static prototype; production hardening is st
 │   │   └── superadmin/     # Super Admin Platform Console (Properties, Admins, Ecosystem metrics, Security audit logs)
 │   ├── services/api.ts     # Type-safe API client with JWT Bearer auth
 │   └── types.ts            # Domain TypeScript models
-├── apps/api/              # Express API source
+├── backend/api/           # Express API source
 │   ├── index.ts            # Entry point: DB init, optional demo seeding, listen, graceful shutdown
 │   ├── app.ts              # createApp(): request context, /api/v1 + /api router, static files, error handlers
 │   ├── config.ts           # Validated environment configuration
@@ -45,7 +74,7 @@ StayDesk is being modernized from a static prototype; production hardening is st
 │   ├── routes/             # Route modules by domain (no SQL; they call repositories)
 │   ├── adapters/           # Email/SMS/push/file-storage interfaces with local implementations
 │   ├── clock.ts, money.ts  # Injectable time; integer-paise money helpers
-│   ├── db.ts, migrations.ts# SQLite connection, schema, migrations (public IDs, updated_at triggers)
+│   ├── (db.ts and migrations.ts now live in backend/database/)
 │   ├── auth.ts             # Password hashing, JWT access tokens, role/permission/property middleware
 │   ├── refreshTokens.ts    # Rotating refresh-token sessions with reuse detection
 │   ├── idempotency.ts      # Idempotency-key store
@@ -57,11 +86,13 @@ StayDesk is being modernized from a static prototype; production hardening is st
 │   ├── queries.ts          # Typed SQLite repository queries
 │   ├── seed.ts             # Development seed dataset
 │   ├── test/               # Unit tests plus a black-box API integration test
-├── apps/mobile/           # Expo mobile application
+├── backend/database/      # db.ts (connection + core DDL), moduleSchemas.ts, migrations.ts, schema.sql, exportSchema.ts
+├── mobile/                # Expo mobile application
+├── saas-console/          # Platform-operator console
 ├── packages/api-client/   # Shared API endpoint client
 ├── packages/shared/       # Shared domain types and validation
 ├── backend/data/          # Existing local SQLite database (ignored by Git)
-└── dist/                   # Production-optimized web bundle generated by Vite
+└── web/dist/              # Production-optimized web bundle generated by Vite
 ```
 
 ---
@@ -112,13 +143,13 @@ npm run dev
 ```bash
 npm run build
 ```
-Builds the frontend bundle and outputs it to `dist/`.
+Builds the web bundle and outputs it to `web/dist/`.
 
 ### 3. Check backend types and tests
 ```bash
 npm run ci        # typecheck + tests + client build (also runs in GitHub Actions)
 ```
-The full endpoint reference is in [API.md](./API.md).
+The full endpoint reference is in [backend/docs/API.md](./backend/docs/API.md).
 Tenant search rejects repeated or structured `q` values, tenant receipt requests conceal other tenants' payment IDs, and room, expense and notice creation reports missing properties as 404 to superadmins.
 The bare legacy `/api` path returns the API JSON 404 rather than the web app.
 Staff can review tenant stay requests; approval records a decision only and does not change occupancy.
@@ -130,7 +161,7 @@ Property invitation management, tenant applications (email verification, identit
 ```bash
 npm start
 ```
-Starts the Express API on port 5000, serving the REST API and the frontend bundle from `dist/` when present. Configure `JWT_SECRET` before startup (see `.env.example` for all variables, including sign-in lockout settings `AUTH_MAX_FAILED_ATTEMPTS`/`AUTH_LOCKOUT_MINUTES` and `TRUST_PROXY`). `GET /api/health` reports liveness and `GET /api/health/ready` checks database connectivity. The server shuts down gracefully on SIGINT/SIGTERM, and demo seeding is refused when `NODE_ENV=production`. SQLite is the interim development database; production readiness remains a future phase.
+Starts the Express API on port 5000, serving the REST API and the web bundle from `web/dist/` when present. Configure `JWT_SECRET` before startup (see `.env.example` for all variables, including sign-in lockout settings `AUTH_MAX_FAILED_ATTEMPTS`/`AUTH_LOCKOUT_MINUTES` and `TRUST_PROXY`). `GET /api/health` reports liveness and `GET /api/health/ready` checks database connectivity. The server shuts down gracefully on SIGINT/SIGTERM, and demo seeding is refused when `NODE_ENV=production`. SQLite is the interim development database; production readiness remains a future phase.
 
 ### 5. Password handling
 - Signed-in users change their password from the profile screen (other sessions are signed out).
@@ -142,10 +173,10 @@ npm install               # install all workspaces from the root lockfile
 npm run dev:server        # API on :5000
 npm start --workspace staydesk-mobile
 ```
-The mobile app in [`apps/mobile`](./apps/mobile/README.md) is intended to replace the existing Vite web client, which remains available for now. It uses the same `/api/v1` API; set `EXPO_PUBLIC_API_URL` for physical devices. When using `expo start --web` against a local API, add the Expo web origin (`http://localhost:8081`) to `CORS_ORIGINS`. The separate SaaS-owner console is not yet implemented.
+The mobile app in [`mobile`](./mobile/README.md) is intended to replace the existing Vite web client, which remains available for now. It uses the same `/api/v1` API; set `EXPO_PUBLIC_API_URL` for physical devices. When using `expo start --web` against a local API, add the Expo web origin (`http://localhost:8081`) to `CORS_ORIGINS`. The separate SaaS-owner console lives in `saas-console/`.
 
 The mobile sign-in and dashboards are being visually aligned with the existing web design; see
-the [mobile README](./apps/mobile/README.md) for role navigation and remaining device review.
+the [mobile README](./mobile/README.md) for role navigation and remaining device review.
 The mobile app also has EAS profiles for an internal APK and a production Android App Bundle;
 configure the API URL, Expo project, and signing credentials before using them.
 
